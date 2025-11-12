@@ -238,7 +238,7 @@
     <!-- User Dashboard -->
     <div id="user-dashboard" class="page">
         <div class="app-header">
-            <img src="https://i.postimg.cc/g0tjTCdv/Adobe-Express-file.png" alt="Aarambh Ignite Logo" class="header-logo">
+   <img src="https://i.postimg.cc/g0tjTCdv/Adobe-Express-file.png" alt="Aarambh Ignite Logo" class="header-logo">
             <span class="welcome-text" id="user-name-display"></span>
             <div class="header-actions">
                 <div class="profile-btn" onclick="showProfilePage()" title="Profile">
@@ -369,7 +369,7 @@
     let adCodes = {};
     let quizHistory = [];
 
-    const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.64 5.64c-.39-.39-1.02-.39-1.41 0-.39.39-.39 1.02 0 1.41l1.06 1.06c.39.39 1.02.39 1.41 0s.39-1.02 0-1.41L5.64 5.64zm12.73 12.73c-.39-.39-1.02-.39-1.41 0-.39.39-.39 1.02 0 1.41l1.06 1.06c.39.39 1.02.39 1.41 0s.39-1.02 0-1.41l-1.06-1.06zM5.64 18.36l-1.06-1.06c-.39-.39-.39-1.02 0-1.41s1.02-.39 1.41 0l1.06 1.06c.39.39.39 1.02 0 1.41s-1.02.39-1.41 0zm12.73-12.73l-1.06-1.06c-.39-.39-.39-1.02 0-1.41s1.02-.39 1.41 0l1.06 1.06c.39.39.39 1.02 0 1.41s-1.02.39-1.41 0z"/></svg>`;
+    const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45 1 1zM5.64 5.64c-.39-.39-1.02-.39-1.41 0-.39.39-.39 1.02 0 1.41l1.06 1.06c.39.39 1.02.39 1.41 0s.39-1.02 0-1.41L5.64 5.64zm12.73 12.73c-.39-.39-1.02-.39-1.41 0-.39.39-.39 1.02 0 1.41l1.06 1.06c.39.39 1.02.39 1.41 0s.39-1.02 0-1.41l-1.06-1.06zM5.64 18.36l-1.06-1.06c-.39-.39-.39-1.02 0-1.41s1.02-.39 1.41 0l1.06 1.06c.39.39.39 1.02 0 1.41s-1.02.39-1.41 0zm12.73-12.73l-1.06-1.06c-.39-.39-.39-1.02 0-1.41s1.02-.39 1.41 0l1.06 1.06c.39.39.39 1.02 0 1.41s-1.02.39-1.41 0z"/></svg>`;
     const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.3 4.9c.4-.2.6-.7.4-1.1-.2-.4-.7-.6-1.1-.4C7.2 5.5 4 9.4 4 14c0 4.4 3.6 8 8 8 3.5 0 6.5-2.2 7.6-5.4.2-.4 0-.9-.4-1.1s-.9-.1-1.1.2c-.8 1.9-2.6 3.2-4.7 3.2-2.8 0-5-2.2-5-5 0-2.5 1.8-4.6 4.2-4.9z"/></svg>`;
     
     function applyTheme(theme) {
@@ -589,55 +589,37 @@
             snapshot.forEach(child => { quizQuestions.push({ id: child.key, ...child.val() }); });
             
             if (quizQuestions.length > 0) {
-                setTimeout(() => {
-                    quizContainer.innerHTML = `<div id="question-container" class="quiz-question"></div><ul id="options-container" class="list-container"></ul>`;
-                    navContainer.style.display = 'flex';
-                    userAnswers = new Array(quizQuestions.length).fill(null);
-                    currentQuestionIndex = 0; 
-                    showQuestion(currentQuestionIndex);
-                }, 3000); 
+                quizContainer.innerHTML = `<div id="question-container" class="quiz-question"></div><ul id="options-container" class="list-container"></ul>`;
+                navContainer.style.display = 'flex';
+                userAnswers = new Array(quizQuestions.length).fill(null);
+                currentQuestionIndex = 0; 
+                showQuestion(currentQuestionIndex);
             } else {
                  quizContainer.innerHTML = '<p>No questions found for this quiz.</p>';
             }
         }, err => { quizContainer.innerHTML = `<p>Error loading quiz: ${err.message}</p>`; });
     }
     
+    // [MODIFIED] Removed fake loading from showQuestion function
     function showQuestion(index) {
         const questionData = quizQuestions[index];
         const questionContainer = document.getElementById('question-container');
         const optionsContainer = document.getElementById('options-container');
 
-        if (questionContainer) {
-            questionContainer.innerHTML = '<h3>Loading Question...</h3>';
-        }
-        if (optionsContainer) {
-            optionsContainer.innerHTML = '';
-            optionsContainer.style.display = 'none'; 
-        }
+        if (!questionContainer || !optionsContainer) return;
 
-        setTimeout(() => {
-            if (questionContainer) {
-                questionContainer.innerHTML = `<h3>${questionData.question}</h3>`;
+        questionContainer.innerHTML = `<h3>${questionData.question}</h3>`;
+        
+        optionsContainer.innerHTML = '';
+        questionData.options.forEach((opt, i) => {
+            const li = document.createElement('li');
+            li.textContent = opt;
+            li.onclick = () => selectAnswer(i + 1);
+            if (userAnswers[index] === (i + 1)) {
+                li.classList.add('selected');
             }
-            
-            if (optionsContainer) {
-                optionsContainer.style.display = 'block'; 
-                optionsContainer.innerHTML = '<li>Loading options...</li>';
-
-                setTimeout(() => {
-                    optionsContainer.innerHTML = '';
-                    questionData.options.forEach((opt, i) => {
-                        const li = document.createElement('li');
-                        li.textContent = opt;
-                        li.onclick = () => selectAnswer(i + 1);
-                        if (userAnswers[index] === (i + 1)) {
-                            li.classList.add('selected');
-                        }
-                        optionsContainer.appendChild(li);
-                    });
-                }, 3000);
-            }
-        }, 3000); 
+            optionsContainer.appendChild(li);
+        });
 
         const progress = ((index + 1) / quizQuestions.length) * 100;
         document.getElementById('quiz-progress-bar').style.width = `${progress}%`;
@@ -649,54 +631,33 @@
     function selectAnswer(optionIndex) {
         userAnswers[currentQuestionIndex] = optionIndex;
         const optionsContainer = document.getElementById('options-container');
-        const questionData = quizQuestions[currentQuestionIndex];
-        if (optionsContainer && questionData) {
-            optionsContainer.innerHTML = '';
-            questionData.options.forEach((opt, i) => {
-                const li = document.createElement('li');
-                li.textContent = opt;
-                li.onclick = () => selectAnswer(i + 1);
-                if (userAnswers[currentQuestionIndex] === (i + 1)) {
-                    li.classList.add('selected');
-                }
-                optionsContainer.appendChild(li);
-            });
-        }
+        // Re-render options to show selection
+        optionsContainer.querySelectorAll('li').forEach((li, i) => {
+            if ((i + 1) === optionIndex) {
+                li.classList.add('selected');
+            } else {
+                li.classList.remove('selected');
+            }
+        });
     }
 
+    // [MODIFIED] Removed fake loading from nextQuestion function
     function nextQuestion() {
         if (currentQuestionIndex < quizQuestions.length - 1) {
-            const quizContainer = document.getElementById('quiz-container');
-            if (quizContainer) {
-                quizContainer.innerHTML = '<p style="text-align:center;">Loading next question...</p>';
-            }
-            setTimeout(() => {
-                if (quizContainer) {
-                     quizContainer.innerHTML = `<div id="question-container" class="quiz-question"></div><ul id="options-container" class="list-container"></ul>`;
-                }
-                injectAd('quiz-page-ad-container', adCodes.quizPageAd);
-                currentQuestionIndex++;
-                showQuestion(currentQuestionIndex);
-            }, 1500); 
+            injectAd('quiz-page-ad-container', adCodes.quizPageAd);
+            currentQuestionIndex++;
+            showQuestion(currentQuestionIndex);
         } else {
             calculateScore();
         }
     }
 
+    // [MODIFIED] Removed fake loading from prevQuestion function
     function prevQuestion() {
         if (currentQuestionIndex > 0) {
-            const quizContainer = document.getElementById('quiz-container');
-            if (quizContainer) {
-                quizContainer.innerHTML = '<p style="text-align:center;">Loading previous question...</p>';
-            }
-            setTimeout(() => {
-                if (quizContainer) {
-                    quizContainer.innerHTML = `<div id="question-container" class="quiz-question"></div><ul id="options-container" class="list-container"></ul>`;
-                }
-                injectAd('quiz-page-ad-container', adCodes.quizPageAd);
-                currentQuestionIndex--;
-                showQuestion(currentQuestionIndex);
-            }, 1500);
+            injectAd('quiz-page-ad-container', adCodes.quizPageAd);
+            currentQuestionIndex--;
+            showQuestion(currentQuestionIndex);
         }
     }
     
@@ -849,7 +810,7 @@
         });
     }
 
-    function saveGuessQuestionLink(subjectId) {
+        function saveGuessQuestionLink(subjectId) {
         const input = document.getElementById(`guess-link-${subjectId}`);
         const newLink = input.value.trim();
         database.ref(`guess_questions/${subjectId}`).set({ link: newLink })
@@ -947,8 +908,7 @@
     function bookmarkQuestion() { if (!quizQuestions || quizQuestions.length === 0) return alert('Cannot bookmark now.'); const currentQuestion = quizQuestions[currentQuestionIndex]; const quizTitle = document.getElementById('quiz-title').innerText; const questionId = 'q_' + (currentQuestion.id || currentQuestion.question.replace(/\s/g, '').substring(0, 20)); let bookmarked = JSON.parse(localStorage.getItem('bookmarkedQuestions') || '{}'); if (bookmarked[questionId]) { alert('This question is already bookmarked.'); return; } bookmarked[questionId] = { ...currentQuestion, quizTitle: quizTitle }; localStorage.setItem('bookmarkedQuestions', JSON.stringify(bookmarked)); alert('Question bookmarked successfully!'); }
     function loadBookmarkedQuestions() { const page = document.getElementById('saved-questions-page'); page.innerHTML = `<div class="app-header"> <h2 style="text-align: left; flex-grow: 1;">Bookmarked Questions</h2> </div><div id="bookmarked-question-list-container"></div>`; const container = page.querySelector('#bookmarked-question-list-container'); container.innerHTML = ''; let bookmarked = JSON.parse(localStorage.getItem('bookmarkedQuestions') || '{}'); const questionIds = Object.keys(bookmarked); if (questionIds.length === 0) { container.innerHTML = '<p style="text-align: center; color: var(--light-text);">You have no bookmarked questions.</p>'; return; } questionIds.forEach((id) => { const q = bookmarked[id]; let optionsHTML = ''; q.options.forEach((opt, j) => { const optNum = j + 1; let className = '', icon = ''; if (optNum === q.answer) { className = 'correct'; icon = '✓'; } optionsHTML += `<li class="${className}"><span class="icon">${icon}</span> ${opt}</li>`; }); const item = document.createElement('div'); item.className = 'bookmarked-question-item'; item.innerHTML = `<small>From Quiz: ${q.quizTitle}</small><h4>Q: ${q.question}</h4><ul class="review-options">${optionsHTML}</ul><button class="remove-bookmark-btn" onclick="removeBookmarkedQuestion('${id}')">Remove</button><div style="clear:both;"></div>`; container.appendChild(item); }); }
     function removeBookmarkedQuestion(questionId) { if (!confirm('Are you sure you want to remove this bookmark?')) return; let bookmarked = JSON.parse(localStorage.getItem('bookmarkedQuestions') || '{}'); delete bookmarked[questionId]; localStorage.setItem('bookmarkedQuestions', JSON.stringify(bookmarked)); loadBookmarkedQuestions(); }
-    function showUpdateManager() { const page = document.getElementById('admin-update-manager-page'); page.innerHTML = `<button class="back-button" onclick="showPage('admin-dashboard')">Back</button><div class="admin-section"><h2>App Update Settings</h2><form id="update-form" onsubmit="event.preventDefault(); saveUpdateSettings();"><label>Popup Message:</label><textarea id="update-message" rows="4" required></textarea><label>Update Link:</label><input type="url" id="update-link" required><div class="toggle-switch"><label>Disable / Enable Popup</label><label class="switch"><input type="checkbox" id="update-enabled"><span class="slider"></span></label></div><button type="submit">Save Settings</button></form></div>`; showPage('admin-update-manager-page'); database.ref('update_info').once('value', snapshot => { if (snapshot.exists()) { const data = snapshot.val(); document.getElementById('update-message').value = data.message || ''; document.getElementById('update-link').value = data.link || ''; document.getElementById('update-enabled').checked = data.isEnabled || false; } else { document.getElementById('update-form').reset(); } }); }
-    function saveUpdateSettings() { const message = document.getElementById('update-message').value; const link = document.getElementById('update-link').value; const isEnabled = document.getElementById('update-enabled').checked; database.ref('update_info').set({ message, link, isEnabled }).then(() => alert("Update settings saved!")).catch(err => alert("Error: " + err.message)); }
+    function showUpdateManager() { const page = document.getElementById('admin-update-manager-page'); page.innerHTML = `<button class="back-button" onclick="showPage('admin-dashboard')">Back</button><div class="admin-section"><h2>App Update Settings</h2><form id="update-form" onsubmit="event.preventDefault(); saveUpdateSettings();"><label>Popup Message:</label><textarea id="update-message" rows="4" required></textarea><label>Update Link:</label><input type="url" id="update-link" required><div class="toggle-switch"><label>Disable / Enable Popup</label><label class="switch"><input type="checkbox" id="update-enabled"><span class="slider"></span></label></div><button type="submit">Save Settings</button></form></div>`; showPage('admin-update-manager-page'); database.ref('update_info').once('value', snapshot => { if (snapshot.exists()) { const data = snapshot.val(); document.getElementById('update-message').value = data.message || ''; document.getElementById('update-link').value = data.link || ''; document.getElementById('update-enabled').checked = data.isEnabled || false; } else { document.getElementById('update-message').value; const link = document.getElementById('update-link').value; const isEnabled = document.getElementById('update-enabled').checked; database.ref('update_info').set({ message, link, isEnabled }).then(() => alert("Update settings saved!")).catch(err => alert("Error: " + err.message)); }
     function showProfilePage() { const page = document.getElementById('profile-page'); page.innerHTML = `<button class="back-button" onclick="showPage('user-dashboard')">Back to Dashboard</button><h2>My Profile</h2><div class="admin-section"><div class="profile-info"><h3 id="profile-name"></h3><p id="profile-email"></p></div><hr style="border: 0; border-top: 1px solid var(--border-color); margin: 20px 0;"><h4>Change Password</h4><form id="update-password-form" onsubmit="updateUserPassword(event)"><label for="old-password">Old Password</label><input type="password" id="old-password" placeholder="Enter your current password" required><label for="new-password">New Password</label><input type="password" id="new-password" placeholder="Enter a new password" required><label for="confirm-new-password">Confirm New Password</label><input type="password" id="confirm-new-password" placeholder="Confirm your new password" required><button type="submit">Update Password</button></form></div>`; const user = auth.currentUser; if (!user) return; document.getElementById('profile-name').innerText = user.displayName || 'User'; document.getElementById('profile-email').innerText = user.email; document.getElementById('update-password-form').reset(); showPage('profile-page'); }
     function updateUserPassword(event) { event.preventDefault(); const oldPass = document.getElementById('old-password').value, newPass = document.getElementById('new-password').value, confirmNewPass = document.getElementById('confirm-new-password').value; if (newPass.length < 6) return alert("Password must be at least 6 characters long."); if (newPass !== confirmNewPass) return alert("New passwords do not match."); const user = auth.currentUser; const credential = firebase.auth.EmailAuthProvider.credential(user.email, oldPass); user.reauthenticateWithCredential(credential).then(() => user.updatePassword(newPass)).then(() => { alert("Password updated!"); event.target.reset(); }).catch(error => alert("Error: " + error.message)); }
     function showQuestionList() { const page = document.getElementById('question-list-page'); page.innerHTML = `<button id="question-list-back-button" class="back-button">Back</button> <h2 id="question-list-title">Questions</h2><div class="button-group"><button onclick="showAdminAddQuestion()" class="back-button" style="margin:0;">+ Add New Question</button><button onclick="showDownloadManager()" class="back-button" style="margin:0; background-color: var(--success-color);">Manage Download</button></div><div id="questions-container" style="margin-top: 20px;"></div>`; let backAction; if (currentAdminPathDetails.category === 'subjects') { backAction = currentAdminPathDetails.topicId ? () => showAdminTopicList(currentAdminPathDetails.subjectId, currentAdminPathDetails.chapterId) : () => showAdminChapterList(currentAdminPathDetails.subjectId); } else { backAction = currentAdminPathDetails.shift ? () => showShiftSelection(currentAdminPathDetails.category, currentAdminPathDetails.year, currentAdminPathDetails.subjectId, 'admin') : () => showSubjectSelectionForYear(currentAdminPathDetails.category, currentAdminPathDetails.year, 'admin'); } page.querySelector('#question-list-back-button').onclick = backAction; const container = page.querySelector('#questions-container'); container.innerHTML = '<p>Loading...</p>'; showPage('question-list-page'); database.ref(currentQuizPath).on('value', snapshot => { container.innerHTML = ''; if (!snapshot.exists()) { container.innerHTML = '<p>No questions yet.</p>'; return; } snapshot.forEach(child => { const q = child.val(), qId = child.key; const item = document.createElement('div'); item.className = 'question-list-item'; item.innerHTML = `<span>${q.question}</span><div class="question-actions"><button class="edit-btn" onclick='showEditQuestion("${qId}")'>Edit</button><button class="delete-btn" onclick='deleteQuestion("${qId}")'>Delete</button></div>`; container.appendChild(item); }); }); }
